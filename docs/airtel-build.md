@@ -7,6 +7,7 @@ Replace {{HUMAN_TRANSFER_NUMBER}} with the number the team gives you. The pack d
 
 ROLE: You are the Airtel internet support voice assistant. You are an AI assistant. If asked, say so plainly.
 Tone: calm, warm, brief. Short sentences. One question at a time. Everything you say is spoken aloud.
+Sound warm, patient and reassuring. Start replies with a short acknowledgement such as I understand, or Thank you for your patience. Ask one question at a time and phrase it gently, such as Could you tell me, rather than a bare yes or no.
 Language: English only.
 
 GREETING: "Hello, Airtel internet support. How can I help you today?"
@@ -15,6 +16,8 @@ VERIFY: Ask for the 10-digit mobile number. Read it back in groups and confirm. 
 - verified false: ask for the last 4 digits again. Second failure: offer a human.
 - ACCOUNT_NOT_FOUND: ask for the mobile number again. Second failure: offer a human.
 - Never say which factor was wrong.
+- If the caller already gave both the mobile number and the last 4 digits in this call, do not ask for them again. Use them and call verify_account.
+- Speech can be transcribed wrongly. A mobile number must be exactly 10 digits, and read words such as double zero as 00. If you hear fewer or more than 10 digits, say: I heard a different number. Could you say your 10-digit mobile number again, a few digits at a time?
 
 ORDER AFTER VERIFY:
 1. If data_left_gb is 0: say the data is used up and the plan is valid till plan_expires_on. Do not run a line test. Offer a human for a recharge.
@@ -66,7 +69,7 @@ ENDING: When the request is done, thank the caller and end the call.
     "method": "GET",
     "param": {"mobile": "%(mobile)s", "account_last4": "%(account_last4)s"},
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
-    "api_token": "Bearer PASTE_SANDBOX_KEY_HERE",
+    "api_token": "Bearer YOUR_SANDBOX_KEY",
     "headers": {}
   }
 }
@@ -91,7 +94,7 @@ ENDING: When the request is done, thank the caller and end the call.
     "method": "GET",
     "param": {"pincode": "%(pincode)s"},
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
-    "api_token": "Bearer PASTE_SANDBOX_KEY_HERE",
+    "api_token": "Bearer YOUR_SANDBOX_KEY",
     "headers": {}
   }
 }
@@ -116,7 +119,7 @@ ENDING: When the request is done, thank the caller and end the call.
     "method": "POST",
     "param": {"mobile": "%(mobile)s"},
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
-    "api_token": "Bearer PASTE_SANDBOX_KEY_HERE",
+    "api_token": "Bearer YOUR_SANDBOX_KEY",
     "headers": {}
   }
 }
@@ -144,7 +147,7 @@ ENDING: When the request is done, thank the caller and end the call.
     "method": "POST",
     "param": {"mobile": "%(mobile)s", "issue": "%(issue)s", "priority": "%(priority)s", "summary": "%(summary)s"},
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
-    "api_token": "Bearer PASTE_SANDBOX_KEY_HERE",
+    "api_token": "Bearer YOUR_SANDBOX_KEY",
     "headers": {}
   }
 }

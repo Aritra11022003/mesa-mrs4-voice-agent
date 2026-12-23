@@ -38,3 +38,11 @@ Tester: Aritra Mukherjee (chat runs and prompt edits done with Claude's browser 
 
 - Prompt text in the agent is the AI-rewritten version in Bolna's sections. The repo copy (docs/airtel-build.md) is the original build text and does not include the AI rewrite or the fix above.
 - Tool JSON for each of the four API tools was pasted from the Airtel pack. Keys are not recorded here.
+
+## Live call test (23 Dec, Bolna call history)
+
+- Execution 9228d00e-0a56-49c0-b012-98c2ce5c66c5, outbound, 1m 33s, termination reason "Call transferred".
+- Recording: docs/handoff-call-9228d00e.mp3.
+- The caller gave the mobile number as "nine one double zero double zero zero two zero four". The agent heard 9 digits and asked again, then took the next answers. Verification failed and the agent offered a specialist.
+- The transfer ran: transfer_call_917319400877 returned status 200 and the call ended with "Call transferred".
+- The spoken-digits rule and the warm-tone line were saved after this call. Not yet re-tested on a call.

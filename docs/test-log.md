@@ -30,8 +30,8 @@ Tester: Aritra Mukherjee (chat runs and prompt edits done with Claude's browser 
 
 ## Not yet tested
 
-- Live phone call: transfer to +91 7319400877 on a real call, latency, and speech quality. Test on the call with the web call link or a call to the agent.
-- Sandbox error paths: 401 (bad key), 503 PACK_NOT_RELEASED, and 422 bad request. Not run in chat; the saved tools use the sandbox key and return normal data.
+- Live call: transfer confirmed (execution 9228d00e). Still to test on calls: latency, speech quality, and the spoken-digit fix.
+- Sandbox error paths: 401 (bad key), 503 PACK_NOT_RELEASED, and 422 bad request. Not run: the sandbox API host is blocked from the build workspace, so the checks must be run from a machine with access.
 - Notify action: not added. Arvind confirmed no Telegram or Gmail is needed. The backend call for notify is the ticket endpoint (POST /telecom/tickets) through raise_ticket, pending his confirmation.
 
 ## Notes

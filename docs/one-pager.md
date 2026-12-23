@@ -26,7 +26,8 @@ API base: https://api-production-ace1b4c4.up.railway.app/v1. The sandbox key is 
 ## Results so far (chat test, 23 Dec)
 
 - 12 scenarios run; 11 pass in chat, 1 failed and was fixed (repeated last-4 question).
-- Not yet tested on a call: transfer, latency, and the error path.
+- Live call tested: verification, then transfer to a human (execution 9228d00e, 23 Dec, recording in docs/).
+- Not yet tested: latency, speech on repeat calls (spoken-digit fix), and the error paths.
 - Full log: docs/test-log.md. Eval set: docs/eval-set.md.
 
 ## Risks and guardrails
